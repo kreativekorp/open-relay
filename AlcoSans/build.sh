@@ -10,11 +10,11 @@ else
 	exit 1
 fi
 
-# Find ttf2eot
-if command -v ttf2eot >/dev/null 2>&1; then
-	TTF2EOT="ttf2eot"
+# Find fonttools
+if command -v fonttools >/dev/null 2>&1; then
+	FONTTOOLS="fonttools"
 else
-	echo "Could not find ttf2eot."
+	echo "Could not find fonttools."
 	exit 1
 fi
 
@@ -25,7 +25,7 @@ PUAABOOK="python ../openrelay-tools/tools/puaabook.py"
 PYPUAA="python ../openrelay-tools/tools/pypuaa.py"
 
 # Clean
-rm -f AlcoSans.sfd-* AlcoSans.ttf AlcoSans.eot AlcoSans.zip AlcoSansTmp.*
+rm -f AlcoSans.sfd-* AlcoSans.ttf AlcoSans.woff2 AlcoSans.zip AlcoSansTmp.*
 rm -rf alcosans
 
 # Make timestamped version
@@ -45,14 +45,14 @@ $PUAABOOK -D Blocks.txt UnicodeData.txt -I AlcoSans.ttf -O pua.html
 $PYPUAA compile -D Blocks.txt UnicodeData.txt -I AlcoSans.ttf
 rm Blocks.txt UnicodeData.txt
 
-# Convert to eot
-$TTF2EOT < AlcoSans.ttf > AlcoSans.eot
+# Convert to woff2
+$FONTTOOLS ttLib AlcoSans.ttf --flavor woff2 -o AlcoSans.woff2
 
 # Create zip
-zip AlcoSans.zip OFL.txt AlcoSans.sfd AlcoSans.ttf AlcoSans.eot pua.html
+zip AlcoSans.zip OFL.txt AlcoSans.sfd AlcoSans.ttf AlcoSans.woff2 pua.html
 
 # Create lowercase versions
 mkdir alcosans
 cp AlcoSans.ttf alcosans/alcosans.ttf
-cp AlcoSans.eot alcosans/alcosans.eot
+cp AlcoSans.woff2 alcosans/alcosans.woff2
 cp AlcoSans.zip alcosans/alcosans.zip

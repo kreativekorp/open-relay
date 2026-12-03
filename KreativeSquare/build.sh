@@ -18,14 +18,6 @@ else
 	exit 1
 fi
 
-# Find ttf2eot
-if command -v ttf2eot >/dev/null 2>&1; then
-	TTF2EOT="ttf2eot"
-else
-	echo "Could not find ttf2eot."
-	exit 1
-fi
-
 SFDPATCH="python ../openrelay-tools/tools/sfdpatch.py"
 BLOCKS="python ../openrelay-tools/tools/blocks.py"
 UNIDATA="python ../openrelay-tools/tools/unicodedata.py"
@@ -33,7 +25,7 @@ PUAABOOK="python ../openrelay-tools/tools/puaabook.py"
 PYPUAA="python ../openrelay-tools/tools/pypuaa.py"
 
 # Clean
-rm -f KreativeSquare.sfd-* KreativeSquare.ttf KreativeSquare.eot KreativeSquare.zip KreativeSquareTmp.* KreativeSquareSM.*
+rm -f KreativeSquare.sfd-* KreativeSquare.ttf KreativeSquare.woff2 KreativeSquare.zip KreativeSquareTmp.* KreativeSquareSM.*
 rm -rf kreativesquare
 
 # Make timestamped version
@@ -62,17 +54,17 @@ $PUAABOOK -D Blocks.txt UnicodeData.txt -I KreativeSquare.ttf -O pua.html
 $PYPUAA compile -D Blocks.txt UnicodeData.txt -I KreativeSquare.ttf KreativeSquareSM.ttf
 rm Blocks.txt UnicodeData.txt
 
-# Convert to eot
-$TTF2EOT < KreativeSquare.ttf > KreativeSquare.eot
-$TTF2EOT < KreativeSquareSM.ttf > KreativeSquareSM.eot
+# Convert to woff2
+$FONTTOOLS ttLib KreativeSquare.ttf --flavor woff2 -o KreativeSquare.woff2
+$FONTTOOLS ttLib KreativeSquareSM.ttf --flavor woff2 -o KreativeSquareSM.woff2
 
 # Create zip
-zip KreativeSquare.zip OFL.txt KreativeSquare*.ttf KreativeSquare*.eot pua.html
+zip KreativeSquare.zip OFL.txt KreativeSquare*.ttf KreativeSquare*.woff2 pua.html
 
 # Create lowercase versions
 mkdir kreativesquare
 cp KreativeSquare.ttf kreativesquare/kreativesquare.ttf
-cp KreativeSquare.eot kreativesquare/kreativesquare.eot
+cp KreativeSquare.woff2 kreativesquare/kreativesquare.woff2
 cp KreativeSquareSM.ttf kreativesquare/kreativesquaresm.ttf
-cp KreativeSquareSM.eot kreativesquare/kreativesquaresm.eot
+cp KreativeSquareSM.woff2 kreativesquare/kreativesquaresm.woff2
 cp KreativeSquare.zip kreativesquare/kreativesquare.zip

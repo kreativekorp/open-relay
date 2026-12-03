@@ -10,11 +10,11 @@ else
 	exit 1
 fi
 
-# Find ttf2eot
-if command -v ttf2eot >/dev/null 2>&1; then
-	TTF2EOT="ttf2eot"
+# Find fonttools
+if command -v fonttools >/dev/null 2>&1; then
+	FONTTOOLS="fonttools"
 else
-	echo "Could not find ttf2eot."
+	echo "Could not find fonttools."
 	exit 1
 fi
 
@@ -25,7 +25,7 @@ PUAABOOK="python ../openrelay-tools/tools/puaabook.py"
 PYPUAA="python ../openrelay-tools/tools/pypuaa.py"
 
 # Clean
-rm -f Constructium.sfd-* Constructium.ttf Constructium.eot Constructium.zip ConstructiumTmp.*
+rm -f Constructium.sfd-* Constructium.ttf Constructium.woff2 Constructium.zip ConstructiumTmp.*
 rm -rf constructium
 
 # Make timestamped version
@@ -45,14 +45,14 @@ $PUAABOOK -D Blocks.txt UnicodeData.txt -I Constructium.ttf -O pua.html
 $PYPUAA compile -D Blocks.txt UnicodeData.txt -I Constructium.ttf
 rm Blocks.txt UnicodeData.txt
 
-# Convert to eot
-$TTF2EOT < Constructium.ttf > Constructium.eot
+# Convert to woff2
+$FONTTOOLS ttLib Constructium.ttf --flavor woff2 -o Constructium.woff2
 
 # Create zip
-zip Constructium.zip OFL.txt Constructium.sfd Constructium.ttf Constructium.eot pua.html
+zip Constructium.zip OFL.txt Constructium.sfd Constructium.ttf Constructium.woff2 pua.html
 
 # Create lowercase versions
 mkdir constructium
 cp Constructium.ttf constructium/constructium.ttf
-cp Constructium.eot constructium/constructium.eot
+cp Constructium.woff2 constructium/constructium.woff2
 cp Constructium.zip constructium/constructium.zip

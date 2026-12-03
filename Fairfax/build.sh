@@ -34,14 +34,6 @@ else
 	exit 1
 fi
 
-# Find ttf2eot
-if command -v ttf2eot >/dev/null 2>&1; then
-	TTF2EOT="ttf2eot"
-else
-	echo "Could not find ttf2eot."
-	exit 1
-fi
-
 STRFTIME="python ../openrelay-tools/tools/strftime.py"
 SITELENPANA="python ../openrelay-tools/tools/sitelenpana.py"
 BLOCKS="python ../openrelay-tools/tools/blocks.py"
@@ -50,7 +42,7 @@ PUAABOOK="python ../openrelay-tools/tools/puaabook.py"
 PYPUAA="python ../openrelay-tools/tools/pypuaa.py"
 
 # Clean
-rm -f *_base.* Fairfax*.ttf Fairfax*.eot Fairfax*.zip
+rm -f *_base.* Fairfax*.ttf Fairfax*.woff2 Fairfax*.zip
 rm -rf fairfax
 
 # Generate patched kbitx
@@ -139,53 +131,53 @@ $PYPUAA compile -D Blocks.txt UnicodeData.txt \
 	-I FairfaxSM.ttf FairfaxSMBold.ttf FairfaxSMItalic.ttf FairfaxSerifSM.ttf
 rm Blocks.txt UnicodeData.txt
 
-# Convert to eot
-$TTF2EOT < Fairfax.ttf > Fairfax.eot
-$TTF2EOT < FairfaxBold.ttf > FairfaxBold.eot
-$TTF2EOT < FairfaxItalic.ttf > FairfaxItalic.eot
-$TTF2EOT < FairfaxSerif.ttf > FairfaxSerif.eot
-$TTF2EOT < FairfaxPona.ttf > FairfaxPona.eot
-$TTF2EOT < FairfaxPula.ttf > FairfaxPula.eot
-$TTF2EOT < FairfaxHax.ttf > FairfaxHax.eot
-$TTF2EOT < FairfaxHaxBold.ttf > FairfaxHaxBold.eot
-$TTF2EOT < FairfaxHaxItalic.ttf > FairfaxHaxItalic.eot
-$TTF2EOT < FairfaxSerifHax.ttf > FairfaxSerifHax.eot
-$TTF2EOT < FairfaxSM.ttf > FairfaxSM.eot
-$TTF2EOT < FairfaxSMBold.ttf > FairfaxSMBold.eot
-$TTF2EOT < FairfaxSMItalic.ttf > FairfaxSMItalic.eot
-$TTF2EOT < FairfaxSerifSM.ttf > FairfaxSerifSM.eot
+# Convert to woff2
+$FONTTOOLS ttLib Fairfax.ttf --flavor woff2 -o Fairfax.woff2
+$FONTTOOLS ttLib FairfaxBold.ttf --flavor woff2 -o FairfaxBold.woff2
+$FONTTOOLS ttLib FairfaxItalic.ttf --flavor woff2 -o FairfaxItalic.woff2
+$FONTTOOLS ttLib FairfaxSerif.ttf --flavor woff2 -o FairfaxSerif.woff2
+$FONTTOOLS ttLib FairfaxPona.ttf --flavor woff2 -o FairfaxPona.woff2
+$FONTTOOLS ttLib FairfaxPula.ttf --flavor woff2 -o FairfaxPula.woff2
+$FONTTOOLS ttLib FairfaxHax.ttf --flavor woff2 -o FairfaxHax.woff2
+$FONTTOOLS ttLib FairfaxHaxBold.ttf --flavor woff2 -o FairfaxHaxBold.woff2
+$FONTTOOLS ttLib FairfaxHaxItalic.ttf --flavor woff2 -o FairfaxHaxItalic.woff2
+$FONTTOOLS ttLib FairfaxSerifHax.ttf --flavor woff2 -o FairfaxSerifHax.woff2
+$FONTTOOLS ttLib FairfaxSM.ttf --flavor woff2 -o FairfaxSM.woff2
+$FONTTOOLS ttLib FairfaxSMBold.ttf --flavor woff2 -o FairfaxSMBold.woff2
+$FONTTOOLS ttLib FairfaxSMItalic.ttf --flavor woff2 -o FairfaxSMItalic.woff2
+$FONTTOOLS ttLib FairfaxSerifSM.ttf --flavor woff2 -o FairfaxSerifSM.woff2
 
 # Create zip
-zip Fairfax.zip OFL.txt Fairfax*.ttf Fairfax*.eot pua.html
+zip Fairfax.zip OFL.txt Fairfax*.ttf Fairfax*.woff2 pua.html
 
 # Create lowercase versions
 mkdir fairfax
 cp Fairfax.ttf fairfax/fairfax.ttf
-cp Fairfax.eot fairfax/fairfax.eot
+cp Fairfax.woff2 fairfax/fairfax.woff2
 cp FairfaxBold.ttf fairfax/fairfaxbold.ttf
-cp FairfaxBold.eot fairfax/fairfaxbold.eot
+cp FairfaxBold.woff2 fairfax/fairfaxbold.woff2
 cp FairfaxItalic.ttf fairfax/fairfaxitalic.ttf
-cp FairfaxItalic.eot fairfax/fairfaxitalic.eot
+cp FairfaxItalic.woff2 fairfax/fairfaxitalic.woff2
 cp FairfaxSerif.ttf fairfax/fairfaxserif.ttf
-cp FairfaxSerif.eot fairfax/fairfaxserif.eot
+cp FairfaxSerif.woff2 fairfax/fairfaxserif.woff2
 cp FairfaxPona.ttf fairfax/fairfaxpona.ttf
-cp FairfaxPona.eot fairfax/fairfaxpona.eot
+cp FairfaxPona.woff2 fairfax/fairfaxpona.woff2
 cp FairfaxPula.ttf fairfax/fairfaxpula.ttf
-cp FairfaxPula.eot fairfax/fairfaxpula.eot
+cp FairfaxPula.woff2 fairfax/fairfaxpula.woff2
 cp FairfaxHax.ttf fairfax/fairfaxhax.ttf
-cp FairfaxHax.eot fairfax/fairfaxhax.eot
+cp FairfaxHax.woff2 fairfax/fairfaxhax.woff2
 cp FairfaxHaxBold.ttf fairfax/fairfaxhaxbold.ttf
-cp FairfaxHaxBold.eot fairfax/fairfaxhaxbold.eot
+cp FairfaxHaxBold.woff2 fairfax/fairfaxhaxbold.woff2
 cp FairfaxHaxItalic.ttf fairfax/fairfaxhaxitalic.ttf
-cp FairfaxHaxItalic.eot fairfax/fairfaxhaxitalic.eot
+cp FairfaxHaxItalic.woff2 fairfax/fairfaxhaxitalic.woff2
 cp FairfaxSerifHax.ttf fairfax/fairfaxserifhax.ttf
-cp FairfaxSerifHax.eot fairfax/fairfaxserifhax.eot
+cp FairfaxSerifHax.woff2 fairfax/fairfaxserifhax.woff2
 cp FairfaxSM.ttf fairfax/fairfaxsm.ttf
-cp FairfaxSM.eot fairfax/fairfaxsm.eot
+cp FairfaxSM.woff2 fairfax/fairfaxsm.woff2
 cp FairfaxSMBold.ttf fairfax/fairfaxsmbold.ttf
-cp FairfaxSMBold.eot fairfax/fairfaxsmbold.eot
+cp FairfaxSMBold.woff2 fairfax/fairfaxsmbold.woff2
 cp FairfaxSMItalic.ttf fairfax/fairfaxsmitalic.ttf
-cp FairfaxSMItalic.eot fairfax/fairfaxsmitalic.eot
+cp FairfaxSMItalic.woff2 fairfax/fairfaxsmitalic.woff2
 cp FairfaxSerifSM.ttf fairfax/fairfaxserifsm.ttf
-cp FairfaxSerifSM.eot fairfax/fairfaxserifsm.eot
+cp FairfaxSerifSM.woff2 fairfax/fairfaxserifsm.woff2
 cp Fairfax.zip fairfax/fairfax.zip
