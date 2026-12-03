@@ -89,6 +89,21 @@ rm ../features/sitelenpona-unicode.fea
 rm ../features/titipula-ascii.fea
 rm *_base.ttf
 
+# Inject PUAA table
+PUAAFLAGS="czuowbanxkkfeypjqvgsittl --no-sylabica-2013 --sylabica-2017 --pua-a-sylabica-2013 --ihatemysalf --halfwidth-and-fullwidth-forms-appendix-a"
+$BLOCKS $PUAAFLAGS > Blocks.txt
+$UNIDATA $PUAAFLAGS > UnicodeData.txt
+$PUAABOOK -D Blocks.txt UnicodeData.txt charts.txt -I FairfaxHD.ttf -O pua.html
+$PYPUAA compile -D Blocks.txt UnicodeData.txt -I \
+	FairfaxHD.ttf \
+	FairfaxHD-NoCJK-NewName.ttf \
+	FairfaxHD-NoCJK-SameName.ttf \
+	FairfaxPonaHD.ttf \
+	FairfaxPulaHD.ttf \
+	FairfaxHaxHD.ttf \
+	FairfaxSMHD.ttf
+rm Blocks.txt UnicodeData.txt
+
 # Convert to woff
 $FONTTOOLS ttLib FairfaxHD.ttf --flavor woff -o FairfaxHD.woff
 $FONTTOOLS ttLib FairfaxHD-NoCJK-NewName.ttf --flavor woff -o FairfaxHD-NoCJK-NewName.woff
@@ -106,21 +121,6 @@ $FONTTOOLS ttLib FairfaxPonaHD.ttf --flavor woff2 -o FairfaxPonaHD.woff2
 $FONTTOOLS ttLib FairfaxPulaHD.ttf --flavor woff2 -o FairfaxPulaHD.woff2
 $FONTTOOLS ttLib FairfaxHaxHD.ttf --flavor woff2 -o FairfaxHaxHD.woff2
 $FONTTOOLS ttLib FairfaxSMHD.ttf --flavor woff2 -o FairfaxSMHD.woff2
-
-# Inject PUAA table
-PUAAFLAGS="czuowbanxkkfeypjqvgsittl --no-sylabica-2013 --sylabica-2017 --pua-a-sylabica-2013 --ihatemysalf --halfwidth-and-fullwidth-forms-appendix-a"
-$BLOCKS $PUAAFLAGS > Blocks.txt
-$UNIDATA $PUAAFLAGS > UnicodeData.txt
-$PUAABOOK -D Blocks.txt UnicodeData.txt charts.txt -I FairfaxHD.ttf -O pua.html
-$PYPUAA compile -D Blocks.txt UnicodeData.txt -I \
-	FairfaxHD.ttf \
-	FairfaxHD-NoCJK-NewName.ttf \
-	FairfaxHD-NoCJK-SameName.ttf \
-	FairfaxPonaHD.ttf \
-	FairfaxPulaHD.ttf \
-	FairfaxHaxHD.ttf \
-	FairfaxSMHD.ttf
-rm Blocks.txt UnicodeData.txt
 
 # Create bounds hacked version
 $TTFHACK if=FairfaxHD.ttf yMin=-544 yMax=1308 of=BoundsHack/FairfaxHD.ttf
