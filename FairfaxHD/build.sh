@@ -18,14 +18,6 @@ else
 	exit 1
 fi
 
-# Find ttf2eot
-if command -v ttf2eot >/dev/null 2>&1; then
-	TTF2EOT="ttf2eot"
-else
-	echo "Could not find ttf2eot."
-	exit 1
-fi
-
 SFDPATCH="python ../openrelay-tools/tools/sfdpatch.py"
 SITELENPANA="python ../openrelay-tools/tools/sitelenpana.py"
 BLOCKS="python ../openrelay-tools/tools/blocks.py"
@@ -35,7 +27,7 @@ PYPUAA="python ../openrelay-tools/tools/pypuaa.py"
 TTFHACK="python ../openrelay-tools/tools/ttfhack.py"
 
 # Clean
-rm -f *.sfd-* *Tmp* *_base.* *.ttf *.eot *.woff *.woff2 *.zip
+rm -f *.sfd-* *Tmp* *_base.* *.ttf *.woff *.woff2 *.zip
 rm -rf fairfaxhd Android BoundsHack/*.ttf
 
 # Generate patched SFD files for each variant
@@ -97,15 +89,6 @@ rm ../features/sitelenpona-unicode.fea
 rm ../features/titipula-ascii.fea
 rm *_base.ttf
 
-# Convert to eot
-$TTF2EOT < FairfaxHD.ttf > FairfaxHD.eot
-$TTF2EOT < FairfaxHD-NoCJK-NewName.ttf > FairfaxHD-NoCJK-NewName.eot
-$TTF2EOT < FairfaxHD-NoCJK-SameName.ttf > FairfaxHD-NoCJK-SameName.eot
-$TTF2EOT < FairfaxPonaHD.ttf > FairfaxPonaHD.eot
-$TTF2EOT < FairfaxPulaHD.ttf > FairfaxPulaHD.eot
-$TTF2EOT < FairfaxHaxHD.ttf > FairfaxHaxHD.eot
-$TTF2EOT < FairfaxSMHD.ttf > FairfaxSMHD.eot
-
 # Convert to woff
 $FONTTOOLS ttLib FairfaxHD.ttf --flavor woff -o FairfaxHD.woff
 $FONTTOOLS ttLib FairfaxHD-NoCJK-NewName.ttf --flavor woff -o FairfaxHD-NoCJK-NewName.woff
@@ -150,7 +133,7 @@ $TTFHACK if=FairfaxSMHD.ttf yMin=-544 yMax=1308 of=BoundsHack/FairfaxSMHD.ttf
 
 # Create zip
 zip FairfaxHD.zip OFL.txt \
-	*.ttf *.eot *.woff *.woff2 \
+	*.ttf *.woff *.woff2 \
 	BoundsHack/* pua.html
 cp FairfaxHD.zip FairfaxPonaHD.zip
 cp FairfaxHD.zip FairfaxPulaHD.zip
@@ -160,17 +143,17 @@ cp FairfaxHD.zip FairfaxSMHD.zip
 # Create lowercase versions
 mkdir fairfaxhd
 cp FairfaxHD.ttf fairfaxhd/fairfaxhd.ttf
-cp FairfaxHD.eot fairfaxhd/fairfaxhd.eot
+cp FairfaxHD.woff2 fairfaxhd/fairfaxhd.woff2
 cp FairfaxHD.zip fairfaxhd/fairfaxhd.zip
 cp FairfaxPonaHD.ttf fairfaxhd/fairfaxponahd.ttf
-cp FairfaxPonaHD.eot fairfaxhd/fairfaxponahd.eot
+cp FairfaxPonaHD.woff2 fairfaxhd/fairfaxponahd.woff2
 cp FairfaxPonaHD.zip fairfaxhd/fairfaxponahd.zip
 cp FairfaxPulaHD.ttf fairfaxhd/fairfaxpulahd.ttf
-cp FairfaxPulaHD.eot fairfaxhd/fairfaxpulahd.eot
+cp FairfaxPulaHD.woff2 fairfaxhd/fairfaxpulahd.woff2
 cp FairfaxPulaHD.zip fairfaxhd/fairfaxpulahd.zip
 cp FairfaxHaxHD.ttf fairfaxhd/fairfaxhaxhd.ttf
-cp FairfaxHaxHD.eot fairfaxhd/fairfaxhaxhd.eot
+cp FairfaxHaxHD.woff2 fairfaxhd/fairfaxhaxhd.woff2
 cp FairfaxHaxHD.zip fairfaxhd/fairfaxhaxhd.zip
 cp FairfaxSMHD.ttf fairfaxhd/fairfaxsmhd.ttf
-cp FairfaxSMHD.eot fairfaxhd/fairfaxsmhd.eot
+cp FairfaxSMHD.woff2 fairfaxhd/fairfaxsmhd.woff2
 cp FairfaxSMHD.zip fairfaxhd/fairfaxsmhd.zip
