@@ -1,3 +1,3 @@
 #!/usr/bin/env bash
-rm -f AlcoSans.sfd-* AlcoSans.ttf AlcoSans.eot AlcoSans.zip AlcoSansTmp.*
+rm -f AlcoSans.sfd-* AlcoSansTmp.* *.ttf *.eot *.woff *.woff2 *.zip
 rm -rf alcosans

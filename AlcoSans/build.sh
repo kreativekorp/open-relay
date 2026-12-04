@@ -10,6 +10,14 @@ else
 	exit 1
 fi
 
+# Find fonttools
+if command -v fonttools >/dev/null 2>&1; then
+	FONTTOOLS="fonttools"
+else
+	echo "Could not find fonttools."
+	exit 1
+fi
+
 # Find ttf2eot
 if command -v ttf2eot >/dev/null 2>&1; then
 	TTF2EOT="ttf2eot"
@@ -25,7 +33,7 @@ PUAABOOK="python ../openrelay-tools/tools/puaabook.py"
 PYPUAA="python ../openrelay-tools/tools/pypuaa.py"
 
 # Clean
-rm -f AlcoSans.sfd-* AlcoSans.ttf AlcoSans.eot AlcoSans.zip AlcoSansTmp.*
+rm -f AlcoSans.sfd-* AlcoSansTmp.* *.ttf *.eot *.woff *.woff2 *.zip
 rm -rf alcosans
 
 # Make timestamped version
@@ -37,6 +45,15 @@ $FONTFORGE -lang=ff -c 'i = 1; while (i < $argc); Open($argv[i]); Generate($argv
 mv AlcoSansTmp.ttf AlcoSans.ttf
 rm AlcoSansTmp.sfd
 
+# Convert to eot
+$TTF2EOT < AlcoSans.ttf > AlcoSans.eot
+
+# Convert to woff
+$FONTTOOLS ttLib AlcoSans.ttf --flavor woff -o AlcoSans.woff
+
+# Convert to woff2
+$FONTTOOLS ttLib AlcoSans.ttf --flavor woff2 -o AlcoSans.woff2
+
 # Inject PUAA table
 PUAAFLAGS="cwadkkypjqvgtt --no-sylabica-2013 --sylabica-2017 --pua-a-sylabica-2013"
 $BLOCKS $PUAAFLAGS > Blocks.txt
@@ -45,11 +62,8 @@ $PUAABOOK -D Blocks.txt UnicodeData.txt -I AlcoSans.ttf -O pua.html
 $PYPUAA compile -D Blocks.txt UnicodeData.txt -I AlcoSans.ttf
 rm Blocks.txt UnicodeData.txt
 
-# Convert to eot
-$TTF2EOT < AlcoSans.ttf > AlcoSans.eot
-
 # Create zip
-zip AlcoSans.zip OFL.txt AlcoSans.sfd AlcoSans.ttf AlcoSans.eot pua.html
+zip AlcoSans.zip OFL.txt *.ttf *.eot *.woff *.woff2 pua.html
 
 # Create lowercase versions
 mkdir alcosans

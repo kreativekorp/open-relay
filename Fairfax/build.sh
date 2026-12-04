@@ -50,7 +50,7 @@ PUAABOOK="python ../openrelay-tools/tools/puaabook.py"
 PYPUAA="python ../openrelay-tools/tools/pypuaa.py"
 
 # Clean
-rm -f *_base.* Fairfax*.ttf Fairfax*.eot Fairfax*.zip
+rm -f *_base.* *.ttf *.eot *.woff *.woff2 *.zip
 rm -rf fairfax
 
 # Generate patched kbitx
@@ -127,18 +127,6 @@ rm ../features/sitelenpona-unicode.fea
 rm ../features/titipula-ascii.fea
 rm *_base.ttf
 
-# Inject PUAA table
-PUAAFLAGS="czuowbanxkkfeypjqvgsittl --no-sylabica-2013 --sylabica-2017 --pua-a-sylabica-2013"
-$BLOCKS $PUAAFLAGS > Blocks.txt
-$UNIDATA $PUAAFLAGS > UnicodeData.txt
-$PUAABOOK -D Blocks.txt UnicodeData.txt -I Fairfax.ttf -O pua.html
-$PYPUAA compile -D Blocks.txt UnicodeData.txt \
-	-I Fairfax.ttf FairfaxBold.ttf FairfaxItalic.ttf FairfaxSerif.ttf \
-	-I FairfaxPona.ttf FairfaxPula.ttf \
-	-I FairfaxHax.ttf FairfaxHaxBold.ttf FairfaxHaxItalic.ttf FairfaxSerifHax.ttf \
-	-I FairfaxSM.ttf FairfaxSMBold.ttf FairfaxSMItalic.ttf FairfaxSerifSM.ttf
-rm Blocks.txt UnicodeData.txt
-
 # Convert to eot
 $TTF2EOT < Fairfax.ttf > Fairfax.eot
 $TTF2EOT < FairfaxBold.ttf > FairfaxBold.eot
@@ -155,8 +143,52 @@ $TTF2EOT < FairfaxSMBold.ttf > FairfaxSMBold.eot
 $TTF2EOT < FairfaxSMItalic.ttf > FairfaxSMItalic.eot
 $TTF2EOT < FairfaxSerifSM.ttf > FairfaxSerifSM.eot
 
+# Convert to woff
+$FONTTOOLS ttLib Fairfax.ttf --flavor woff -o Fairfax.woff
+$FONTTOOLS ttLib FairfaxBold.ttf --flavor woff -o FairfaxBold.woff
+$FONTTOOLS ttLib FairfaxItalic.ttf --flavor woff -o FairfaxItalic.woff
+$FONTTOOLS ttLib FairfaxSerif.ttf --flavor woff -o FairfaxSerif.woff
+$FONTTOOLS ttLib FairfaxPona.ttf --flavor woff -o FairfaxPona.woff
+$FONTTOOLS ttLib FairfaxPula.ttf --flavor woff -o FairfaxPula.woff
+$FONTTOOLS ttLib FairfaxHax.ttf --flavor woff -o FairfaxHax.woff
+$FONTTOOLS ttLib FairfaxHaxBold.ttf --flavor woff -o FairfaxHaxBold.woff
+$FONTTOOLS ttLib FairfaxHaxItalic.ttf --flavor woff -o FairfaxHaxItalic.woff
+$FONTTOOLS ttLib FairfaxSerifHax.ttf --flavor woff -o FairfaxSerifHax.woff
+$FONTTOOLS ttLib FairfaxSM.ttf --flavor woff -o FairfaxSM.woff
+$FONTTOOLS ttLib FairfaxSMBold.ttf --flavor woff -o FairfaxSMBold.woff
+$FONTTOOLS ttLib FairfaxSMItalic.ttf --flavor woff -o FairfaxSMItalic.woff
+$FONTTOOLS ttLib FairfaxSerifSM.ttf --flavor woff -o FairfaxSerifSM.woff
+
+# Convert to woff2
+$FONTTOOLS ttLib Fairfax.ttf --flavor woff2 -o Fairfax.woff2
+$FONTTOOLS ttLib FairfaxBold.ttf --flavor woff2 -o FairfaxBold.woff2
+$FONTTOOLS ttLib FairfaxItalic.ttf --flavor woff2 -o FairfaxItalic.woff2
+$FONTTOOLS ttLib FairfaxSerif.ttf --flavor woff2 -o FairfaxSerif.woff2
+$FONTTOOLS ttLib FairfaxPona.ttf --flavor woff2 -o FairfaxPona.woff2
+$FONTTOOLS ttLib FairfaxPula.ttf --flavor woff2 -o FairfaxPula.woff2
+$FONTTOOLS ttLib FairfaxHax.ttf --flavor woff2 -o FairfaxHax.woff2
+$FONTTOOLS ttLib FairfaxHaxBold.ttf --flavor woff2 -o FairfaxHaxBold.woff2
+$FONTTOOLS ttLib FairfaxHaxItalic.ttf --flavor woff2 -o FairfaxHaxItalic.woff2
+$FONTTOOLS ttLib FairfaxSerifHax.ttf --flavor woff2 -o FairfaxSerifHax.woff2
+$FONTTOOLS ttLib FairfaxSM.ttf --flavor woff2 -o FairfaxSM.woff2
+$FONTTOOLS ttLib FairfaxSMBold.ttf --flavor woff2 -o FairfaxSMBold.woff2
+$FONTTOOLS ttLib FairfaxSMItalic.ttf --flavor woff2 -o FairfaxSMItalic.woff2
+$FONTTOOLS ttLib FairfaxSerifSM.ttf --flavor woff2 -o FairfaxSerifSM.woff2
+
+# Inject PUAA table
+PUAAFLAGS="czuowbanxkkfeypjqvgsittl --no-sylabica-2013 --sylabica-2017 --pua-a-sylabica-2013"
+$BLOCKS $PUAAFLAGS > Blocks.txt
+$UNIDATA $PUAAFLAGS > UnicodeData.txt
+$PUAABOOK -D Blocks.txt UnicodeData.txt -I Fairfax.ttf -O pua.html
+$PYPUAA compile -D Blocks.txt UnicodeData.txt \
+	-I Fairfax.ttf FairfaxBold.ttf FairfaxItalic.ttf FairfaxSerif.ttf \
+	-I FairfaxPona.ttf FairfaxPula.ttf \
+	-I FairfaxHax.ttf FairfaxHaxBold.ttf FairfaxHaxItalic.ttf FairfaxSerifHax.ttf \
+	-I FairfaxSM.ttf FairfaxSMBold.ttf FairfaxSMItalic.ttf FairfaxSerifSM.ttf
+rm Blocks.txt UnicodeData.txt
+
 # Create zip
-zip Fairfax.zip OFL.txt Fairfax*.ttf Fairfax*.eot pua.html
+zip Fairfax.zip OFL.txt *.ttf *.eot *.woff *.woff2 pua.html
 
 # Create lowercase versions
 mkdir fairfax

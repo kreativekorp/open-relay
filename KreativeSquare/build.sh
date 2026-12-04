@@ -33,7 +33,7 @@ PUAABOOK="python ../openrelay-tools/tools/puaabook.py"
 PYPUAA="python ../openrelay-tools/tools/pypuaa.py"
 
 # Clean
-rm -f KreativeSquare.sfd-* KreativeSquare.ttf KreativeSquare.eot KreativeSquare.zip KreativeSquareTmp.* KreativeSquareSM.*
+rm -f KreativeSquare.sfd-* KreativeSquareTmp.* *.ttf *.eot *.woff *.woff2 *.zip
 rm -rf kreativesquare
 
 # Make timestamped version
@@ -54,6 +54,18 @@ rm KreativeSquareSM.sfd
 rm KreativeSquareTmp.sfd
 rm KreativeSquareTmp.ttf
 
+# Convert to eot
+$TTF2EOT < KreativeSquare.ttf > KreativeSquare.eot
+$TTF2EOT < KreativeSquareSM.ttf > KreativeSquareSM.eot
+
+# Convert to woff
+$FONTTOOLS ttLib KreativeSquare.ttf --flavor woff -o KreativeSquare.woff
+$FONTTOOLS ttLib KreativeSquareSM.ttf --flavor woff -o KreativeSquareSM.woff
+
+# Convert to woff2
+$FONTTOOLS ttLib KreativeSquare.ttf --flavor woff2 -o KreativeSquare.woff2
+$FONTTOOLS ttLib KreativeSquareSM.ttf --flavor woff2 -o KreativeSquareSM.woff2
+
 # Inject PUAA table
 PUAAFLAGS="zuombxkkehsl"
 $BLOCKS $PUAAFLAGS > Blocks.txt
@@ -62,12 +74,8 @@ $PUAABOOK -D Blocks.txt UnicodeData.txt -I KreativeSquare.ttf -O pua.html
 $PYPUAA compile -D Blocks.txt UnicodeData.txt -I KreativeSquare.ttf KreativeSquareSM.ttf
 rm Blocks.txt UnicodeData.txt
 
-# Convert to eot
-$TTF2EOT < KreativeSquare.ttf > KreativeSquare.eot
-$TTF2EOT < KreativeSquareSM.ttf > KreativeSquareSM.eot
-
 # Create zip
-zip KreativeSquare.zip OFL.txt KreativeSquare*.ttf KreativeSquare*.eot pua.html
+zip KreativeSquare.zip OFL.txt *.ttf *.eot *.woff *.woff2 pua.html
 
 # Create lowercase versions
 mkdir kreativesquare
