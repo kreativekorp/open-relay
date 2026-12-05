@@ -55,7 +55,36 @@ $FONTTOOLS ttLib AlcoSans.ttf --flavor woff -o AlcoSans.woff
 $FONTTOOLS ttLib AlcoSans.ttf --flavor woff2 -o AlcoSans.woff2
 
 # Inject PUAA table
-PUAAFLAGS="cwadkkypjqvgtt --no-sylabica-2013 --sylabica-2017 --pua-a-sylabica-2013"
+PUAAFLAGS="
+	--tengwar
+	--cirth
+	--amman-iar
+	--sylabica-2017
+	--ewellic
+	--unifon
+	--solresol
+	--lhenazi
+	--braille-extended
+	--lapointe-hexadecimal-numerals
+	--martin-hexadecimal-numerals
+	--whitaker-hexadecimal-numerals
+	--zese
+	--mathematical-symbols-appendix
+	--kreative-software-private-use-f6
+	--kreative-software-private-use-f7
+	--kreative-software-private-use-f8
+	--klingon
+	--latin-presentation-forms
+	--tengwar-presentation-forms
+	--pua-a-sylabica-2013
+	--ewellic-presentation-forms
+	--kreative-software-private-use-ff0
+	--kreative-software-private-use-ff1
+	--aliphbepf
+	--pico-8-number-forms
+	--number-forms-appendix
+	--symbols-for-legacy-computing-appendix
+"
 $BLOCKS $PUAAFLAGS > Blocks.txt
 $UNIDATA $PUAAFLAGS > UnicodeData.txt
 $PUAABOOK -D Blocks.txt UnicodeData.txt -I AlcoSans.ttf -O pua.html

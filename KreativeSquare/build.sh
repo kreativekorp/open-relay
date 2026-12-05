@@ -67,7 +67,35 @@ $FONTTOOLS ttLib KreativeSquare.ttf --flavor woff2 -o KreativeSquare.woff2
 $FONTTOOLS ttLib KreativeSquareSM.ttf --flavor woff2 -o KreativeSquareSM.woff2
 
 # Inject PUAA table
-PUAAFLAGS="zuombxkkehsl"
+PUAAFLAGS="
+	--block-sextants-zvbi
+	--block-sextants-unscii
+	--hex-byte-pictures
+	--modular-font-elements
+	--box-drawing-extended
+	--fill-patterns
+	--shade-quadrants
+	--sixel-graphics
+	--block-sextants-fairfax
+	--block-octants-fairfax
+	--c1-control-pictures
+	--mathematical-symbols-appendix
+	--commander-x16-symbols
+	--kreative-software-private-use-f6
+	--apple-mousetext-characters
+	--kreative-software-private-use-f7
+	--kreative-software-private-use-f8
+	--klingon
+	--latin-presentation-forms
+	--betty-boop
+	--kreative-software-private-use-ff0
+	--domino-tiles-extended
+	--powerline-symbols
+	--rayalaka-color-symbols
+	--kreative-software-private-use-ff1
+	--seven-segment-display-patterns
+	--symbols-for-legacy-computing-appendix
+"
 $BLOCKS $PUAAFLAGS > Blocks.txt
 $UNIDATA $PUAAFLAGS > UnicodeData.txt
 $PUAABOOK -D Blocks.txt UnicodeData.txt -I KreativeSquare.ttf -O pua.html
