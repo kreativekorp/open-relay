@@ -27,8 +27,7 @@ else
 fi
 
 SFDPATCH="python ../openrelay-tools/tools/sfdpatch.py"
-BLOCKS="python ../openrelay-tools/tools/blocks.py"
-UNIDATA="python ../openrelay-tools/tools/unicodedata.py"
+PUADATA="python ../openrelay-tools/tools/puadata.py"
 PUAABOOK="python ../openrelay-tools/tools/puaabook.py"
 PYPUAA="python ../openrelay-tools/tools/pypuaa.py"
 
@@ -92,11 +91,10 @@ PUAAFLAGS="
 	--aiha-presentation-forms
 	--symbols-for-legacy-computing-appendix
 "
-$BLOCKS $PUAAFLAGS > Blocks.txt
-$UNIDATA $PUAAFLAGS > UnicodeData.txt
-$PUAABOOK -D Blocks.txt UnicodeData.txt -I Constructium.ttf -O pua.html
-$PYPUAA compile -D Blocks.txt UnicodeData.txt -I Constructium.ttf
-rm Blocks.txt UnicodeData.txt
+$PUADATA $PUAAFLAGS -o puadata
+$PUAABOOK -D puadata -I Constructium.ttf -O pua.html
+$PYPUAA compile -D puadata -I *.ttf
+rm -rf puadata
 
 # Create zip
 zip Constructium.zip OFL.txt *.ttf *.eot *.woff *.woff2 pua.html

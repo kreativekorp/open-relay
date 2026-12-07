@@ -44,8 +44,7 @@ fi
 
 STRFTIME="python ../openrelay-tools/tools/strftime.py"
 SITELENPANA="python ../openrelay-tools/tools/sitelenpana.py"
-BLOCKS="python ../openrelay-tools/tools/blocks.py"
-UNIDATA="python ../openrelay-tools/tools/unicodedata.py"
+PUADATA="python ../openrelay-tools/tools/puadata.py"
 PUAABOOK="python ../openrelay-tools/tools/puaabook.py"
 PYPUAA="python ../openrelay-tools/tools/pypuaa.py"
 
@@ -307,15 +306,10 @@ PUAAFLAGS="
 	--sitelen-pona-presentation-forms-d
 	--halfwidth-and-fullwidth-forms-appendix-a
 "
-$BLOCKS $PUAAFLAGS > Blocks.txt
-$UNIDATA $PUAAFLAGS > UnicodeData.txt
-$PUAABOOK -D Blocks.txt UnicodeData.txt -I Fairfax.ttf -O pua.html
-$PYPUAA compile -D Blocks.txt UnicodeData.txt \
-	-I Fairfax.ttf FairfaxBold.ttf FairfaxItalic.ttf FairfaxSerif.ttf \
-	-I FairfaxPona.ttf FairfaxPula.ttf \
-	-I FairfaxHax.ttf FairfaxHaxBold.ttf FairfaxHaxItalic.ttf FairfaxSerifHax.ttf \
-	-I FairfaxSM.ttf FairfaxSMBold.ttf FairfaxSMItalic.ttf FairfaxSerifSM.ttf
-rm Blocks.txt UnicodeData.txt
+$PUADATA $PUAAFLAGS -o puadata
+$PUAABOOK -D puadata -I Fairfax.ttf -O pua.html
+$PYPUAA compile -D puadata -I *.ttf
+rm -rf puadata
 
 # Create zip
 zip Fairfax.zip OFL.txt *.ttf *.eot *.woff *.woff2 pua.html

@@ -28,8 +28,7 @@ fi
 
 SFDPATCH="python ../openrelay-tools/tools/sfdpatch.py"
 SITELENPANA="python ../openrelay-tools/tools/sitelenpana.py"
-BLOCKS="python ../openrelay-tools/tools/blocks.py"
-UNIDATA="python ../openrelay-tools/tools/unicodedata.py"
+PUADATA="python ../openrelay-tools/tools/puadata.py"
 PUAABOOK="python ../openrelay-tools/tools/puaabook.py"
 PYPUAA="python ../openrelay-tools/tools/pypuaa.py"
 TTFHACK="python ../openrelay-tools/tools/ttfhack.py"
@@ -255,18 +254,10 @@ PUAAFLAGS="
 	--sitelen-pona-presentation-forms-d
 	--halfwidth-and-fullwidth-forms-appendix-a
 "
-$BLOCKS $PUAAFLAGS > Blocks.txt
-$UNIDATA $PUAAFLAGS > UnicodeData.txt
-$PUAABOOK -D Blocks.txt UnicodeData.txt charts.txt -I FairfaxHD.ttf -O pua.html
-$PYPUAA compile -D Blocks.txt UnicodeData.txt -I \
-	FairfaxHD.ttf \
-	FairfaxHD-NoCJK-NewName.ttf \
-	FairfaxHD-NoCJK-SameName.ttf \
-	FairfaxPonaHD.ttf \
-	FairfaxPulaHD.ttf \
-	FairfaxHaxHD.ttf \
-	FairfaxSMHD.ttf
-rm Blocks.txt UnicodeData.txt
+$PUADATA $PUAAFLAGS -o puadata
+$PUAABOOK -D puadata charts.txt -I FairfaxHD.ttf -O pua.html
+$PYPUAA compile -D puadata -I *.ttf
+rm -rf puadata
 
 # Create bounds hacked version
 $TTFHACK if=FairfaxHD.ttf yMin=-544 yMax=1308 of=BoundsHack/FairfaxHD.ttf
