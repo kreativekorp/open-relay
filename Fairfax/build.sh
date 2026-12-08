@@ -307,7 +307,7 @@ PUAAFLAGS="
 	--halfwidth-and-fullwidth-forms-appendix-a
 "
 $PUADATA $PUAAFLAGS -o puadata
-$PUAABOOK -D puadata -I Fairfax.ttf -O pua.html
+$PUAABOOK -D puadata charts.txt -I Fairfax.ttf -O pua.html
 $PYPUAA compile -D puadata -I *.ttf
 rm -rf puadata
 
